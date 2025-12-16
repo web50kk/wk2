@@ -51,7 +51,7 @@ async def start_cmd(message: types.Message):
 
 @dp.callback_query(F.data == "accept_rules")
 async def ask_amount(callback: types.CallbackQuery, state: FSMContext):
-    await callback.message.answer("Введите количество звёзд для оплаты (от 50 до 20 000):")
+    await callback.message.answer("Введите количество звёзд для оплаты (от 2 до 20 000):")
     await state.set_state(Payment.waiting_for_amount)
     await callback.answer()
 
@@ -63,8 +63,8 @@ async def process_amount(message: types.Message, state: FSMContext):
     
     amount = int(message.text)
     
-    if amount < 50 or amount > 20000:
-        await message.answer("Сумма должна быть от 50 до 20 000 звёзд. Попробуйте снова:")
+    if amount < 2 or amount > 20000:
+        await message.answer("Сумма должна быть от 2 до 20 000 звёзд. Попробуйте снова:")
         return
 
     await state.clear()
